@@ -41,7 +41,7 @@
   <title>M.A. in American Studies – O.P. Jindal Global University</title>
   <link rel="shortcut icon" type="image/x-icon" href="https://jguonline.edu.in/public/frontend/assets/img/favicon.ico">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="css/style.css?v=mio-1221">
+    <link rel="stylesheet" href="css/style.css?v=sections-1231c">
     <!-- Critical: hero layout; enquiry form scrolls inside card only -->
     <style>
       .hero-section {
@@ -978,7 +978,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <tr>
                   <td data-label="Fee">Instalment 2</td>
                   <td data-label="Amount">INR 1,25,000</td>
-                  <td data-label="Due Date">By 15th Jul 2027</td>
+                  <td data-label="Due Date">By 15th July 2027</td>
                 </tr>
                 <tr class="total">
                   <td data-label="Fee">Total Tuition Fee</td>
@@ -1087,7 +1087,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <img class="why-choose-bg" src="Assets/Why Choose JGU Online/IMAGE/bg picture (37).png" alt="" aria-hidden="true">
     <div class="why-choose-overlay" aria-hidden="true"></div>
     <div class="container why-choose-cards-wrap">
-      <div class="why-choose-grid">
+      <div class="why-choose-slider">
+        <button class="why-choose-arrow prev" type="button" aria-label="Previous reasons" hidden>&#10094;</button>
+        <button class="why-choose-arrow next" type="button" aria-label="Next reasons" hidden>&#10095;</button>
+      <div class="why-choose-grid" id="whyChooseTrack">
         <article class="why-choose-card">
           <div class="why-choose-card-icon">
             <img src="Assets/Why Choose JGU Online/ICONS/Capa_1.svg" alt="" aria-hidden="true" class="why-choose-icon-img">
@@ -1124,6 +1127,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <p class="why-choose-card-text">Since launching online programmes in 2020, JGU Online has built a thriving community of 5,000+ learners worldwide.</p>
         </article>
         </div>
+        </div>
       </div>
     </div>
   </section>
@@ -1134,7 +1138,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <img class="career-pathways-bg" src="Assets/career pathways/IMAGE/bg image (14).png" alt="" aria-hidden="true">
       <div class="career-pathways-overlay" aria-hidden="true"></div>
       <div class="career-pathways-inner">
-        <h2 class="career-pathways-title">Career<br>Pathways</h2>
+        <h2 class="career-pathways-title">Career Pathways</h2>
         <div class="career-pathways-cards">
           <article class="career-pathway-card">
             <div class="career-pathway-icon">
@@ -1203,13 +1207,13 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <img class="faculty-photo" src="Assets/Faculty/1.png" alt="Prof. (Dr.) Ram B. Ramachandran">
               </div>
           <h5 class="faculty-name">Prof. (Dr.) Ram B. Ramachandran</h5>
-          <p class="faculty-role">Associate Director, Motwani Jadeja Institute for American Studies &amp; Professor and Vice Dean, Jindal School of Banking &amp; Finance</p>
+          <p class="faculty-role">Programme Director, Motwani Jadeja Institute for American Studies &amp; Professor and Vice Dean, Jindal School of Banking &amp; Finance</p>
         </article>
         <article class="faculty-member">
           <div class="faculty-photo-frame">
-            <img class="faculty-photo" src="Assets/Faculty/2.png" alt="Hon'ble Mr. Justice Michael Wilson">
+            <img class="faculty-photo" src="Assets/Faculty/2.png" alt="Prof. (Dr.) Hon'ble Mr. Justice Michael Wilson">
             </div>
-          <h5 class="faculty-name">Hon'ble Mr. Justice Michael Wilson</h5>
+          <h5 class="faculty-name">Prof. (Dr.) Hon'ble Mr. Justice Michael Wilson</h5>
           <p class="faculty-role">Former Judge, Supreme Court of Hawaii, USA. Professor of Law, Jindal Global Law School</p>
         </article>
         <article class="faculty-member">
@@ -1228,23 +1232,23 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </article>
         <article class="faculty-member">
           <div class="faculty-photo-frame">
-            <img class="faculty-photo" src="Assets/Faculty/5.png" alt="Prof. Mousumi Mukherjee">
+            <img class="faculty-photo" src="Assets/Faculty/5.png" alt="Prof. (Dr.) Mousumi Mukherjee">
       </div>
-          <h5 class="faculty-name">Prof. Mousumi Mukherjee</h5>
+          <h5 class="faculty-name">Prof. (Dr.) Mousumi Mukherjee</h5>
           <p class="faculty-role">Professor &amp; Deputy Director, International Institute for Higher Education Research &amp; Capacity Building (IIHEd)</p>
         </article>
         <article class="faculty-member">
           <div class="faculty-photo-frame">
-            <img class="faculty-photo" src="Assets/Faculty/6.png" alt="Dr. Reed Heywood Chervin">
+            <img class="faculty-photo" src="Assets/Faculty/6.png" alt="Prof. (Dr.) Reed Heywood Chervin">
     </div>
-          <h5 class="faculty-name">Dr. Reed Heywood Chervin</h5>
+          <h5 class="faculty-name">Prof. (Dr.) Reed Heywood Chervin</h5>
           <p class="faculty-role">Associate Professor and Associate Director, Motwani Jadeja Institute for American Studies (MJIAS)</p>
         </article>
         <article class="faculty-member">
           <div class="faculty-photo-frame">
-            <img class="faculty-photo" src="Assets/Faculty/7.png" alt="Ms. Mallika Singh">
+            <img class="faculty-photo" src="Assets/Faculty/7.png" alt="Prof. Mallika Singh">
           </div>
-          <h5 class="faculty-name">Ms. Mallika Singh</h5>
+          <h5 class="faculty-name">Prof. Mallika Singh</h5>
           <p class="faculty-role">Assistant Lecturer, Motwani Jadeja Institute for American Studies (MJIAS)</p>
         </article>
         </div>
@@ -1271,6 +1275,36 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div class="rec-card rec-card-small">
         <img src="Assets/Recognitions/5.png" alt="Ranked No.1 Globally for Online Learning – THE 2024">
+      </div>
+      <div class="rec-card rec-card--web">
+        <img src="Assets/Recognitions/qs-social-sciences-232-world.jpg" alt="Ranked 232 in the world for Social Sciences &amp; Management, QS World University Rankings by Subject 2026" loading="lazy">
+      </div>
+      <div class="rec-card rec-card--web">
+        <img src="Assets/Recognitions/qs-law-35-world.jpg" alt="Ranked 35 in the world for Law &amp; Legal Studies, QS World University Rankings by Subject 2026" loading="lazy">
+      </div>
+      <div class="rec-card rec-card--web">
+        <img src="Assets/Recognitions/qs-politics-90-world.jpg" alt="Ranked 90 in the world for Politics &amp; International Studies, QS World University Rankings by Subject 2026" loading="lazy">
+      </div>
+      <div class="rec-card rec-card--web">
+        <img src="Assets/Recognitions/qs-economics-top500-world.jpg" alt="Top 500 in the world for Economics &amp; Econometrics, QS World University Rankings by Subject 2026" loading="lazy">
+      </div>
+      <div class="rec-card rec-card--web">
+        <img src="Assets/Recognitions/qs-politics-no1-india.jpg" alt="Ranked No.1 public and private university in India for Politics &amp; International Studies, QS World University Rankings by Subject 2026" loading="lazy">
+      </div>
+      <div class="rec-card rec-card--web">
+        <img src="Assets/Recognitions/qs-law-no1-india.jpg" alt="Ranked No.1 public and private university in India for Law &amp; Legal Studies, QS World University Rankings by Subject 2026" loading="lazy">
+      </div>
+      <div class="rec-card rec-card--web">
+        <img src="Assets/Recognitions/qs-social-sciences-no1-india.jpg" alt="Ranked No.1 private university in India for Social Sciences &amp; Management, QS World University Rankings by Subject 2026" loading="lazy">
+      </div>
+      <div class="rec-card rec-card--web">
+        <img src="Assets/Recognitions/qs-economics-no1-india.jpg" alt="Ranked No.1 private university in India for Economics &amp; Econometrics, QS World University Rankings by Subject 2026" loading="lazy">
+      </div>
+      <div class="rec-card rec-card--web">
+        <img src="Assets/Recognitions/qs-business-no1-india.jpg" alt="Ranked No.1 private university in India for Business &amp; Management Studies, QS World University Rankings by Subject 2026" loading="lazy">
+      </div>
+      <div class="rec-card rec-card--web">
+        <img src="Assets/Recognitions/qs-arts-no1-india.jpg" alt="Ranked No.1 private university in India for Arts &amp; Humanities, QS World University Rankings by Subject 2026" loading="lazy">
       </div>
     </div>
     <div class="recognition-dots" id="recognitionDots" role="tablist" aria-label="Recognition slides"></div>
@@ -1368,7 +1402,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=sections-1231b"></script>
   <script type="text/javascript">var s=document.createElement("script"); s.type="text/javascript"; s.async=true; s.src="https://widgets.in8.nopaperforms.com/emwgts.js"; document.body.appendChild(s);</script>
 <script src="https://in8cdn.npfs.co/js/widget/npfwpopup.js"></script>
 <script>let npfW2269310620e1020933ae2a2b9b81fa3a=new NpfWidgetsInit({'widgetId':'2269310620e1020933ae2a2b9b81fa3a','baseurl':'widgets.in8.nopaperforms.com','formTitle':'Enquiry Form','titleColor':'#FF0033','backgroundColor':'#ddd','iframeHeight':'500px','buttonbgColor':'#4c79dc','buttonTextColor':'#FFF'});</script>

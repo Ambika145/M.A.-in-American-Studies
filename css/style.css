@@ -7146,6 +7146,16 @@ body .npfPopup .npfTitle img {
   height: 32px;
   flex: 0 0 32px;
 }
+/* Give the form its full height (the global iframe { height: auto; } collapsed it to 150px).
+   134px = popup padding + card padding + title row, so the card always fits the screen. */
+body .npfPopup .npfPopup-message iframe {
+  display: block;
+  width: 100% !important;
+  height: min(600px, calc(100vh - 134px)) !important;
+  height: min(600px, calc(100dvh - 134px)) !important;
+  min-height: 320px !important;
+  max-height: none !important;
+}
 body:has(.npfPopup[style*="block"]) { overflow: hidden; }
 
 /* ---------- Mio AI chatbot ----------
@@ -7204,4 +7214,311 @@ body .mio_iframe_id iframe {
   height: 100% !important;
   min-height: 0 !important;
   max-height: none !important;
+}
+
+/* 31-12: Recognitions slider - existing 5 cards first, then the 10 QS 2026 cards.
+   5 equal cards per slide on desktop, 3 on tablet, 1 on mobile; one dot per slide. */
+body .recognition-section .recognition-grid {
+  --rec-gap: 16px;
+  --rec-per: 5;
+  position: relative !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+  gap: var(--rec-gap) !important;
+  max-width: 1400px !important;
+  margin: 0 auto !important;
+  padding: 18px 12px !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  scroll-snap-type: x mandatory !important;
+  scroll-padding-inline: 12px !important;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+body .recognition-section .recognition-grid::-webkit-scrollbar { display: none; }
+body .recognition-section .recognition-grid .rec-card,
+body .recognition-section .recognition-grid .rec-card.rec-card-small,
+body .recognition-section .recognition-grid .rec-card.rec-card-main,
+body .recognition-section .recognition-grid .rec-card.rec-card--web {
+  flex: 0 0 calc((100% - (var(--rec-per) - 1) * var(--rec-gap)) / var(--rec-per)) !important;
+  width: auto !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1 !important;
+  padding: 10px !important;
+  margin: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  transform: none;
+  scroll-snap-align: start !important;
+  box-shadow: 0 8px 22px rgba(26, 35, 126, 0.2) !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+}
+body .recognition-section .recognition-grid .rec-card img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  margin: 0 !important;
+}
+body .recognition-section .recognition-grid .rec-card.rec-card--web { padding: 0 !important; }
+body .recognition-section .recognition-grid .rec-card.rec-card--web img {
+  object-fit: cover !important;
+  mix-blend-mode: normal !important;
+}
+body .recognition-section .recognition-dots {
+  display: flex !important;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 12px auto 0 !important;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+}
+@media screen and (min-width: 992px) and (hover: hover) {
+  body .recognition-section .recognition-grid .rec-card:hover {
+    transform: scale(1.04) !important;
+    z-index: 5 !important;
+    box-shadow: 0 16px 36px rgba(26, 35, 126, 0.38) !important;
+  }
+}
+@media screen and (min-width: 768px) and (max-width: 991.98px) {
+  body .recognition-section .recognition-grid { --rec-per: 3; }
+}
+@media screen and (max-width: 767px) {
+  /* one whole card per slide, every card the same size */
+  body .recognition-section .recognition-grid {
+    --rec-per: 1;
+    --rec-gap: 0px;
+    padding: 6px 0 !important;
+    scroll-padding-inline: 0 !important;
+  }
+  body .recognition-section .recognition-grid .rec-card,
+  body .recognition-section .recognition-grid .rec-card.rec-card-small,
+  body .recognition-section .recognition-grid .rec-card.rec-card-main,
+  body .recognition-section .recognition-grid .rec-card.rec-card--web {
+    aspect-ratio: auto !important;
+    padding: 0 !important;
+    background: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    scroll-snap-align: center !important;
+  }
+  body .recognition-section .recognition-grid .rec-card img,
+  body .recognition-section .recognition-grid .rec-card.rec-card--web img {
+    width: min(78vw, 300px) !important;
+    max-width: min(78vw, 300px) !important;
+    height: auto !important;
+    aspect-ratio: 1 / 1 !important;
+    border-radius: 22px !important;
+    border: 2px solid #fff !important;
+    box-shadow: 0 8px 22px rgba(26, 35, 126, 0.22) !important;
+    background: linear-gradient(180deg, #8e43d6 0%, #400f6f 48%, #051988cc 100%) !important;
+  }
+  body .recognition-section .recognition-grid .rec-card:not(.rec-card--web) img {
+    object-fit: contain !important;
+    padding: 10px !important;
+    box-sizing: border-box !important;
+  }
+}
+
+@media screen and (max-width: 991.98px) {
+  /* Need to Know More: heading, image, description, button */
+  body .know-more-section .know-more-inner {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+  body .know-more-section .know-more-content {
+    display: contents !important;
+  }
+  body .know-more-section .know-more-title { order: 1 !important; margin: 0 !important; }
+  body .know-more-section .know-more-media { order: 2 !important; margin: 0 !important; }
+  body .know-more-section .know-more-lead  { order: 3 !important; margin: 0 !important; }
+  body .know-more-section .know-more-text  { order: 4 !important; margin: 0 !important; }
+  body .know-more-section .know-more-cta   { order: 5 !important; margin: 4px 0 0 !important; }
+}
+
+/* Career heading: one line, centred, above the cards at every screen size */
+body .career-pathways-section .career-pathways-title,
+body .career-pathways-section .career-left h2 {
+  width: 100% !important;
+  max-width: 100% !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+}
+@media screen and (min-width: 992px) {
+  body .career-pathways-section .career-pathways-inner {
+    grid-template-columns: 1fr !important;
+    row-gap: 32px !important;
+  }
+  body .career-pathways-section .career-inner {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 32px !important;
+  }
+  body .career-pathways-section .career-left {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 auto !important;
+    text-align: center !important;
+  }
+  body .career-pathways-section .career-left p {
+    max-width: 760px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  body .career-pathways-section .career-cards {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+@media screen and (min-width: 992px) {
+  body .career-pathways-section .career-pathways-copy {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 auto !important;
+    text-align: center !important;
+  }
+  body .career-pathways-section .career-cards .pathway-card {
+    flex: 0 0 calc((100% - 48px) / 3) !important;
+    max-width: none !important;
+  }
+}
+body .career-pathways-section .career-pathways-layout .career-pathways-copy .career-pathways-title {
+  width: 100% !important;
+  max-width: 100% !important;
+  text-align: center !important;
+}
+@media screen and (max-width: 359px) {
+  body .career-pathways-section .career-pathways-title,
+  body .career-pathways-section .career-left h2 {
+    font-size: 1.4rem !important;
+  }
+}
+
+/* Hero (mobile and tablet): image sits directly on the enquiry form, no gap */
+@media screen and (max-width: 991.98px) {
+  body .hero-section .hero-main {
+    row-gap: 0 !important;
+  }
+  body .hero-section .hero-main > .hero-left {
+    margin-bottom: clamp(14px, 3vw, 24px) !important;
+  }
+  body .hero-section .hero-main > .hero-center {
+    margin-bottom: 0 !important;
+  }
+  body .hero-section .hero-main > .hero-right {
+    margin-top: 0 !important;
+  }
+}
+
+/* FAQ (mobile): keep room on the right so the arrow never sits on the question text */
+@media screen and (max-width: 991.98px) {
+  body .faq-section .accordion-button {
+    padding-right: 46px !important;
+  }
+  body .faq-section .accordion-button::after {
+    right: 16px;
+  }
+}
+
+/* Why Choose JGU Online: one row of cards, becomes a slider when they do not all fit */
+body .why-choose-section .why-choose-slider {
+  --why-per-view: 5;
+  --why-gap: 18px;
+  position: relative;
+  width: 100%;
+  max-width: 1296px;
+  margin: 0 auto;
+}
+body .why-choose-section .why-choose-slider.is-scrollable {
+  padding: 0 48px;
+}
+body .why-choose-section .why-choose-grid {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: var(--why-gap) !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 10px 12px 44px !important;
+  scroll-padding-inline: 12px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+body .why-choose-section .why-choose-grid::-webkit-scrollbar {
+  display: none;
+}
+body .why-choose-section .why-choose-card {
+  flex: 0 0 calc((100% - (var(--why-per-view) - 1) * var(--why-gap)) / var(--why-per-view)) !important;
+  width: auto !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  box-sizing: border-box !important;
+  scroll-snap-align: start;
+}
+body .why-choose-section .why-choose-arrow {
+  position: absolute;
+  top: calc(50% - 17px);
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  color: #2e1a8b;
+  font-size: 18px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(26, 26, 124, 0.28);
+  cursor: pointer;
+}
+body .why-choose-section .why-choose-arrow[hidden] {
+  display: none;
+}
+body .why-choose-section .why-choose-arrow:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+body .why-choose-section .why-choose-arrow.prev { left: 0; }
+body .why-choose-section .why-choose-arrow.next { right: 0; }
+@media screen and (max-width: 1199.98px) {
+  body .why-choose-section .why-choose-slider { --why-per-view: 3; }
+}
+@media screen and (max-width: 767.98px) {
+  body .why-choose-section .why-choose-slider { --why-per-view: 2; }
+}
+@media screen and (max-width: 575.98px) {
+  body .why-choose-section .why-choose-slider { --why-per-view: 1; }
+  body .why-choose-section .why-choose-slider.is-scrollable { padding: 0 0 48px; }
+  body .why-choose-section .why-choose-grid { padding-bottom: 28px !important; }
+  body .why-choose-section .why-choose-arrow {
+    top: auto;
+    bottom: 0;
+    transform: none;
+  }
+  body .why-choose-section .why-choose-arrow.prev { left: calc(50% - 52px); }
+  body .why-choose-section .why-choose-arrow.next { right: calc(50% - 52px); }
 }

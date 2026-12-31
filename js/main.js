@@ -142,7 +142,14 @@
     if (!grid || !dotsContainer) return;
 
     var cards = Array.prototype.slice.call(grid.querySelectorAll('.rec-card'));
+    var perSlide = 1;
     var scrollTimer = null;
+
+    function getSlideLeft(index) {
+      var card = cards[index * perSlide];
+      var left = card.offsetLeft - cards[0].offsetLeft;
+      return Math.min(left, grid.scrollWidth - grid.clientWidth);
+    }
 
     function updateDots(index) {
       var dots = dotsContainer.querySelectorAll('.recognition-dot');
@@ -153,41 +160,51 @@
       });
     }
 
-    function scrollToCard(index) {
-      var card = cards[index];
-      if (!card) return;
-      grid.scrollTo({ left: card.offsetLeft, behavior: 'smooth' });
-      updateDots(index);
-    }
-
-    function getNearestIndex() {
-      var left = grid.scrollLeft;
+    function getNearestSlide() {
+      var count = dotsContainer.children.length;
       var nearest = 0;
       var minDist = Infinity;
-      cards.forEach(function (card, i) {
-        var dist = Math.abs(card.offsetLeft - left);
+      for (var i = 0; i < count; i++) {
+        var dist = Math.abs(getSlideLeft(i) - grid.scrollLeft);
         if (dist < minDist) {
           minDist = dist;
           nearest = i;
         }
-      });
+      }
       return nearest;
     }
 
-    dotsContainer.innerHTML = '';
-    cards.forEach(function (_, i) {
-      var dot = document.createElement('button');
-      dot.type = 'button';
-      dot.className = 'recognition-dot' + (i === 0 ? ' active' : '');
-      dot.setAttribute('aria-label', 'Go to recognition ' + (i + 1));
-      dot.addEventListener('click', function () { scrollToCard(i); });
-      dotsContainer.appendChild(dot);
-    });
+    function buildDots() {
+      if (!cards.length || !cards[0].offsetWidth) return;
+      var fit = Math.max(1, Math.round(grid.clientWidth / cards[0].offsetWidth));
+      var count = Math.ceil(cards.length / fit);
+      if (fit === perSlide && dotsContainer.children.length === count) return;
+      perSlide = fit;
+      dotsContainer.innerHTML = '';
+      for (var i = 0; i < count; i++) {
+        var dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'recognition-dot';
+        dot.setAttribute('role', 'tab');
+        dot.setAttribute('aria-label', 'Go to recognitions slide ' + (i + 1));
+        dot.addEventListener('click', (function (index) {
+          return function () {
+            grid.scrollTo({ left: getSlideLeft(index), behavior: 'smooth' });
+            updateDots(index);
+          };
+        })(i));
+        dotsContainer.appendChild(dot);
+      }
+      updateDots(getNearestSlide());
+    }
 
     grid.addEventListener('scroll', function () {
       clearTimeout(scrollTimer);
-      scrollTimer = setTimeout(function () { updateDots(getNearestIndex()); }, 60);
+      scrollTimer = setTimeout(function () { updateDots(getNearestSlide()); }, 60);
     }, { passive: true });
+
+    window.addEventListener('resize', buildDots);
+    buildDots();
   }
 
   function initTuitionTabs() {
@@ -241,9 +258,42 @@
     });
   }
 
+  function initWhyChooseSlider() {
+    var track = document.getElementById('whyChooseTrack');
+    var prevBtn = document.querySelector('.why-choose-arrow.prev');
+    var nextBtn = document.querySelector('.why-choose-arrow.next');
+    if (!track || !prevBtn || !nextBtn) return;
+
+    function update() {
+      var maxScroll = track.scrollWidth - track.clientWidth;
+      var scrollable = maxScroll > 4;
+      track.parentNode.classList.toggle('is-scrollable', scrollable);
+      prevBtn.hidden = nextBtn.hidden = !scrollable;
+      // Re-read: the is-scrollable padding changes the track width
+      maxScroll = track.scrollWidth - track.clientWidth;
+      prevBtn.disabled = track.scrollLeft <= 4;
+      nextBtn.disabled = track.scrollLeft >= maxScroll - 4;
+    }
+
+    function move(direction) {
+      var card = track.querySelector('.why-choose-card');
+      if (!card) return;
+      var gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
+      track.scrollBy({ left: direction * (card.offsetWidth + gap), behavior: 'smooth' });
+    }
+
+    prevBtn.addEventListener('click', function () { move(-1); });
+    nextBtn.addEventListener('click', function () { move(1); });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    window.addEventListener('load', update);
+    update();
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initFeaturesSlider();
     initFacultySlider();
+    initWhyChooseSlider();
     initSkillsDots();
     initRecognitionDots();
     initTuitionTabs();
